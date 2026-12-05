@@ -82,6 +82,7 @@ Auto-Filling-Text
 └── AutoFillingGUI.pdf          # GUI walkthrough
 ```
 
+
 ## 🚀 Getting Started
 
 ### Prerequisites
