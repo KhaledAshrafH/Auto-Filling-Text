@@ -1,152 +1,124 @@
-# Auto Filling Text with N-Gram Models
+<div align="center">
 
-This project is an auto-filling text program implemented in Python using N-gram models. The program suggests the next word based on the input given by the user. It utilizes N-gram models, specifically Trigrams and Bigrams, to generate predictions.
+<img src="assets/Auto-Filling-Text-cover-modified.png" alt="Auto Filling Text cover" width="100%" />
 
-.
+# Auto Filling Text
 
-## Dataset Information
+**Google-style next-word suggestions in English and Arabic, powered by N-gram language models.**
 
-The project includes both English and Arabic versions in a single GUI program. The datasets used for training the N-gram models are as follows:
+<p>
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/NLTK-154F5B?style=for-the-badge" alt="NLTK" />
+  <img src="https://img.shields.io/badge/Tkinter-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Tkinter" />
+</p>
 
-**English Dataset:**
-- Number of words: 10,000,618
-- Number of articles: 14,441
-- Number of tokens: 11,468,564
+<a href="https://khaledashraf.vercel.app/en/projects/auto-filling-text"><b>Portfolio</b></a> &nbsp;•&nbsp; <a href="https://github.com/KhaledAshrafH/Auto-Filling-Text/issues"><b>Report an Issue</b></a>
 
-**Arabic Dataset:**
-- Number of words: 1,919,107
-- Number of articles: 6,499
-- Number of tokens: 2,008,268
+</div>
 
-The dataset included in the repository has been preprocessed and converted into the following files:
+---
 
-- `10_million_words.txt`: English dataset containing 10 million words from 14,441 articles.
-- `2_million_arabic_words.txt`: Arabic dataset containing 2 million words from 6,499 articles.
+## 📖 About
 
-## N-Gram Models
+**Auto Filling Text** is a search-box style auto-complete. As you type, it suggests the most likely next words, using **statistical N-gram language models** trained on large English and Arabic text corpora. It detects the input language automatically and picks the right model for the context length.
 
-The auto-filling text program utilizes N-gram models to predict the next word based on the input text. Two models are implemented: Trigrams and Bigrams.
+## ✨ Features
 
-### Trigrams Model
+- **Bigram model**: suggests the next word after a single word.
+- **Trigram model**: uses the last two words for more context-aware suggestions.
+- **Bilingual**: English and Arabic models are trained at start-up, and the script is detected from the first character.
+- **Ranked suggestions**: about ten candidates (10 for two-word context, 11 for one word), sorted by conditional probability.
+- **Tkinter GUI**: a Google-like input box with a live suggestion list. Click a suggestion to complete the text.
+- A generic `AutoFilling` class (`AutoFillingGeneral.py`) that builds an N-gram table for any `n`. The app uses it for bigrams; its suggestion lookup only works for `n = 2`, so trigrams have their own class in `main.py`.
 
-The Trigrams model considers three consecutive words in the text and predicts the next word based on the context. The program tokenizes the text, generates all possible trigrams, and counts the frequency of each word that appears after a particular trigram. This information is used to calculate the probabilities of each trigram. The trigrams are sorted based on their probabilities to suggest the most likely next word given a specific input.
+## 🧠 How It Works
 
-### Bigrams Model
+1. **Tokenise** the corpus with `nltk.word_tokenize`.
+2. **Count** every *(context → next word)* pair, where the context is the previous `n − 1` tokens.
+3. **Normalise** the counts into conditional probabilities: *P(word | context) = count(context, word) / count(context)*.
+4. **Suggest** by looking up the last 1 or 2 typed words and returning the top-ranked next words.
 
-The Bigrams model, implemented using the `AutoFillingGeneral` class from the `AutoFillingGeneral` module, considers two consecutive words to predict the next word. The process of generating bigrams and calculating probabilities is similar to the Trigrams model.
+## 💬 Example Suggestions
 
-## GUI Interface
+Real output from the models trained on the full corpora:
 
-The project includes a user-friendly GUI implemented using the `tkinter` library. The GUI allows users to interact with the auto-filling text program and provides the following features:
+| You type | Model | Top suggestions |
+|---|---|---|
+| `New` | Bigram | York · Zealand · Jersey · Year · Hampshire · Orleans |
+| `the United` | Trigram | States · Nations · Kingdom · Arab |
+| `at the end` | Trigram | of · for · it |
+| `I would like` | Trigram | to · the · them · people |
+| `رئيس مجلس` | Trigram (Arabic) | إدارة · الوزراء · الهيئة |
+| `وزير الخارجية` | Trigram (Arabic) | الإيطالي · الروسي · الأمريكي · الألماني |
 
-- Input Field: Users can enter their text input.
-- Suggestions Display: The program suggests the next words based on the input provided.
+## 📊 Datasets
 
-## Code Structure
+| Corpus | Words | Articles | Tokens |
+|---|---:|---:|---:|
+| English (`10_million_words.txt`) | 10,000,618 | 14,441 | 11,468,564 |
+| Arabic (`2_million_arabic_words.txt`) | 1,919,107 | 6,499 | 2,008,268 |
 
-The main code for the auto-filling text program is provided below:
+The articles come from the [News Articles Corpus](https://www.kaggle.com/datasets/sbhatti/news-articles-corpus) on Kaggle.
 
-```python
-import nltk
-import re
-from tkinter import *
-from PIL import Image, ImageTk
-from AutoFillingGeneral import AutoFilling as generalAF  # For Bigrams
+## 🛠️ Tech Stack
 
-# Function to read the dataset from a file
-def read_corpus(file_path):
-    # Code omitted for brevity
+| Area | Technologies |
+|---|---|
+| **Language** | Python 3 |
+| **NLP** | NLTK (word tokenisation), Bigram & trigram language models |
+| **GUI** | Tkinter, Pillow |
+| **Data** | English corpus (~10M words, 14,441 articles), Arabic corpus (~2M words, 6,499 articles) |
 
-# AutoFilling class for Trigrams model
-class AutoFilling:
-    # Code omitted for brevity
+## 📁 Project Structure
 
-# --------------------------------The Main---------------------------------------
-
-# Reading the English dataset
-corpus = read_corpus('10_million_words.txt')  # Contains 10 million words from 14,441 articles
-
-AutoFillingObj = AutoFilling(corpus)  # Generate Trigrams
-AutoFillingObj.tokenize()
-AutoFillingObj.generate_trigrams()
-AutoFillingObj.calculate_prob()
-
-AutoFillingObjBi = generalAF(corpus, 2)  # Generate Bigrams
-AutoFillingObjBi.tokenize()
-AutoFillingObjBi.generate_ngrams()
-AutoFillingObjBi.calculate_prob()
-
-# Reading the Arabic dataset
-corpusAr = read_corpus('2_million_arabic_words.txt')  # Contains 2 million words from 6,499 articles
-
-AutoFillingObjAr = AutoFilling(corpusAr)  # Generate Trigrams
-AutoFillingObjAr.tokenize()
-AutoFillingObjAr.generate_trigrams()
-AutoFillingObjAr.calculate_prob()
-
-AutoFillingObjArBi = generalAF(corpusAr, 2)  # Generate Bigrams
-AutoFillingObjArBi.tokenize()
-AutoFillingObjArBi.generate_ngrams()
-AutoFillingObjArBi.calculate_prob()
-
-# # --------------------------------GUI Code------------------------------------------
-# .....
-# ... (GUI code omitted for brevity)
+```text
+Auto-Filling-Text
+├── main.py                     # trigram model, model training & Tkinter GUI
+├── AutoFillingGeneral.py       # generic N-gram model (used for bigrams)
+├── 10_million_words.txt        # English corpus
+├── 2_million_arabic_words.txt  # Arabic corpus
+├── million_words.txt           # smaller English sample (not used by the code)
+├── Info.txt                    # corpus statistics
+└── AutoFillingGUI.pdf          # GUI walkthrough
 ```
 
-The code consists of the following main components:
+## 🚀 Getting Started
 
-1. Reading the Dataset: The read_corpus function is used to read the dataset from a file. This function preprocesses the text, removes unnecessary characters, and returns the corpus.
+### Prerequisites
 
-2. AutoFilling Class: The AutoFilling class represents the auto-filling text program using the Trigrams model. It tokenizes the text, generates trigrams, and calculates the probabilities of each trigram. The class provides methods for tokenization, trigram generation, and probability calculation.
+- Python 3.8+
+- `pip install "nltk==3.8.1" pillow`
+- The NLTK tokenizer data: `python -m nltk.downloader punkt`
 
-3. Main Execution: The main section of the code initializes the necessary objects and data structures for both the English and Arabic datasets. It creates instances of the AutoFilling class for both languages and generates trigrams and bigrams. The probabilities are calculated for both models.
+### Run
 
-4. GUI Code: The GUI code is not shown in the README file for brevity. However, it is implemented using the tkinter library and provides an interface for users to interact with the auto-filling text program. It includes an input field and suggestions display.
+```bash
+git clone https://github.com/KhaledAshrafH/Auto-Filling-Text.git
+cd Auto-Filling-Text
+python main.py
+```
 
-## Installation and Usage
+> [!NOTE]
+> Both languages are trained at start-up (the English model alone takes about two minutes), so the window takes a while to appear. Use NLTK 3.8.1: newer releases add a regex time limit that makes tokenising the 60 MB corpus in one call fail. The GUI shows a `google.png` logo, so place any image with that name next to `main.py`.
 
-To run the auto-filling text program, follow these steps:
+## 👥 Team
 
-1. Clone the repository:
-   ```
-   git clone https://github.com/KhaledAshrafH/Auto-Filling-Text.git
-   ```
+| Name | GitHub |
+|---|---|
+| Khaled Ashraf Hanafy | [@KhaledAshrafH](https://github.com/KhaledAshrafH) |
+| Samah Moustafa Hussien | [@Samah-20190248](https://github.com/Samah-20190248) |
+| Ayatullah Essam El-din | [@oshaesam1](https://github.com/oshaesam1) |
 
-2. Install the required dependencies.
-   
-3. Run the program:
-   ```
-   python main.py
-   ```
+Built for the *Natural Language Processing* course at FCAI, Cairo University. Thanks to **Dr. Hanaa Bayomi Ali** for the guidance.
 
-The GUI interface will open, allowing you to enter text and receive auto-fill suggestions based on the selected N-gram model.
+## 📄 License
 
-## Contributing
+Distributed under the **MIT License**. See [`LICENSE.md`](LICENSE.md) for details.
 
-Contributions to this project are welcome. If you encounter any issues or have suggestions for improvements, please feel free to open an issue or submit a pull request.
+---
 
-## Team
-
-This Project was created by a team of three computer science students at Faculty of Computers and Artificial Intelligence Cairo University. The team members are:
-
-- [Khaled Ashraf Hanafy Mahmoud - 20190186](https://github.com/KhaledAshrafH).
-- [Samah Moustafa Hussien Mahmoud - 20190248](https://github.com/Samah-20190248).
-- [Ayatullah Esam El-din Mohamed - 20190123](https://github.com/oshaesam1).
-
-## Acknowledgment
-
-- This Project is based on Natural Language Processing (NLP) Course at Faculty of Computers and Artificial Intelligence Cairo University. We would like to thank Dr. Hanaa Bayomi Ali for his guidance and support throughout this course.
-
-- The [News Articles Corpus Dataset](https://www.kaggle.com/datasets/sbhatti/news-articles-corpus) used in this project.
-  
-- The AutoFillingGeneral class for the Bigrams model is imported from the AutoFillingGeneral module.
-  
-## License
-
-The Project is released under the [MIT License](LICENSE.md).
-
-
-
-
-  
+<div align="center">
+  <sub>Built by <a href="https://github.com/KhaledAshrafH">Khaled Ashraf</a> &nbsp;·&nbsp; <a href="https://khaledashraf.vercel.app/en">Portfolio</a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/5aleda4rf">LinkedIn</a></sub>
+  <br />
+  <sub>If you find this project useful, consider giving it a ⭐</sub>
+</div>
