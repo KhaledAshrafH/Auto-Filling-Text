@@ -107,7 +107,7 @@ python main.py
 | Name | GitHub |
 |---|---|
 | Khaled Ashraf Hanafy | [@KhaledAshrafH](https://github.com/KhaledAshrafH) |
-| Samah Moustafa Hussien | [@Samah-20190248](https://github.com/Samah-20190248) |
+| Samah Moustafa Hussien | [@SamahMoustafa](https://github.com/SamahMoustafa) |
 | Ayatullah Essam El-din | [@oshaesam1](https://github.com/oshaesam1) |
 
 Built for the *Natural Language Processing* course at FCAI, Cairo University. Thanks to **Dr. Hanaa Bayomi Ali** for the guidance.
